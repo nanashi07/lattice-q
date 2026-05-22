@@ -91,6 +91,37 @@ To modify or extend this application:
 2. Modify `src/main.js` to adjust API interaction functionality
 3. GraphQL queries can be adjusted to retrieve different data
 
+## Local script for data extraction
+
+If you want to run the original `renewOptions()` + `analysis()` flow locally (without pasting into browser console), use:
+
+```bash
+node src/local-analysis.js --curl ./src/curl.sh
+```
+
+Optional arguments:
+
+- `--start YYYY-MM-DD` / `--end YYYY-MM-DD` (if not included in curl URL)
+- `--output ./temp/your-file.json`
+- `--delay-ms 1000`
+- `--max-retries 3`
+- `--log-file ./temp/local-analysis.log`
+- `--checkpoint ./temp/local-analysis.checkpoint.json`
+- `--reset-checkpoint` (ignore old checkpoint and restart)
+- `--no-resume` (do not resume from checkpoint)
+
+When request returns 401 Unauthorized, script will auto call `/auth/intercom/token` to refresh token and retry.
+
+Example:
+
+```bash
+node src/local-analysis.js \
+  --curl ./src/curl.sh \
+  --start 2025-08-01 \
+  --end 2025-08-07 \
+  --output ./temp/20250801-20250807.json
+```
+
 ## License
 
 © 2025 - For internal use only
